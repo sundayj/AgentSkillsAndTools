@@ -1,0 +1,21 @@
+{
+  "id": "replace-me",
+  "name": "Replace Me",
+  "kind": "tool",
+  "access": "premium",
+  "status": "active",
+  "summary": "Short value proposition for the listing card.",
+  "description": "Longer detail for the GitHub Pages item page. Explain the workflow improvement, who it is for, and what outcome it saves time on.",
+  "tags": [
+    "agents",
+    "automation"
+  ],
+  "price_label": "$19",
+  "paths": {
+    "showcase": "showcase/premium/replace-me"
+  },
+  "links": {
+    "marketing_url": "https://jlsunday.com/replace-me"
+  }
+}
+
