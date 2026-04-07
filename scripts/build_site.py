@@ -58,7 +58,7 @@ def render_site(items: list[dict]) -> None:
         "Open Source",
         render_listing_page(
             "Open-Source Skills and Tools",
-            "Public deliverables that live in this repository.",
+            "Public product listings that point at source repositories and showcase content.",
             free_items,
         ),
         current="open-source",
@@ -125,7 +125,7 @@ def page_shell(title: str, body: str, current: str) -> str:
       {body}
     </main>
     <footer class="site-footer">
-      <p>Open-source items live here. Premium item pages should link out to JLSunday.com or another storefront.</p>
+      <p>Open-source items link to their own repositories. Premium item pages should link out to sundayj.github.io or another storefront.</p>
     </footer>
   </div>
 </body>
@@ -159,11 +159,11 @@ def render_home(free_items: list[dict], premium_items: list[dict]) -> str:
 <section class="content-grid">
   <article class="content-card">
     <h3>Best-Practice Split</h3>
-    <p>Store public deliverables in <code>products/free</code>. Store premium teaser content in <code>showcase/premium</code>. Drive everything from <code>catalog/items</code>.</p>
+    <p>Keep real product source in separate public and private repositories. Store public showcase content here and drive everything from <code>catalog/items</code>.</p>
   </article>
   <article class="content-card">
     <h3>GitHub Pages Role</h3>
-    <p>Use GitHub Pages as the public catalog and discovery layer. Let premium cards link to dedicated JLSunday.com pages for sales, FAQs, and fulfillment details.</p>
+    <p>Use GitHub Pages as the public catalog and discovery layer. Let premium cards link to dedicated pages in <code>sundayj.github.io</code> for richer product content and sales flow.</p>
   </article>
   <article class="content-card">
     <h3>Growth Path</h3>
@@ -198,11 +198,15 @@ def render_cards(items: list[dict]) -> str:
     for item in items:
         tag_html = "".join(f'<li>{escape(tag)}</li>' for tag in item.get("tags", []))
         price = f'<span class="price-pill">{escape(item["price_label"])}</span>' if item.get("price_label") else ""
+        status = f'<span class="kind-pill">{escape(item.get("status", "active"))}</span>'
         cards.append(
             f"""
 <article class="listing-card">
   <div class="card-topline">
-    <span class="kind-pill">{escape(item['kind'])}</span>
+    <div class="card-pill-group">
+      <span class="kind-pill">{escape(item['kind'])}</span>
+      {status}
+    </div>
     {price}
   </div>
   <h3>{escape(item['name'])}</h3>
@@ -263,7 +267,9 @@ def render_action(item: dict) -> str:
     if item["access"] == "free" and links.get("source_url"):
         return f'<p><a class="button primary" href="{escape(links["source_url"])}">View source</a></p>'
     if item["access"] == "premium" and links.get("marketing_url"):
-        return f'<p><a class="button primary" href="{escape(links["marketing_url"])}">View on JLSunday.com</a></p>'
+        return f'<p><a class="button primary" href="{escape(links["marketing_url"])}">View on sundayj.github.io</a></p>'
+    if links.get("docs_url"):
+        return f'<p><a class="button secondary" href="{escape(links["docs_url"])}">View teaser docs</a></p>'
     return '<p class="muted">Add a source or marketing URL in the manifest to publish an external action.</p>'
 
 
@@ -274,4 +280,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

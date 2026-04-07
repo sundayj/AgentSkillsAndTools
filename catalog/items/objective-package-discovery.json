@@ -1,0 +1,23 @@
+{
+  "id": "objective-package-discovery",
+  "name": "Objective Package Discovery",
+  "kind": "tool",
+  "access": "free",
+  "status": "active",
+  "summary": "Objective-based package discovery and package risk-aware recommendations for AI agents and developers.",
+  "description": "A public core project for discovering packages by objective, comparing alternatives, finding documentation, and applying package risk checks before making a recommendation.",
+  "tags": [
+    "npm",
+    "package-discovery",
+    "mcp",
+    "dependency-governance"
+  ],
+  "paths": {
+    "workspace_repo": "PublicProjects/ObjectivePackageDiscovery",
+    "showcase": "showcase/free/objective-package-discovery"
+  },
+  "links": {
+    "source_url": "https://github.com/sundayj/ObjectivePackageDiscovery"
+  }
+}
+

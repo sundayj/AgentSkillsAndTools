@@ -235,6 +235,12 @@ code {
   gap: 10px;
 }
 
+.card-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .kind-pill,
 .price-pill {
   display: inline-flex;

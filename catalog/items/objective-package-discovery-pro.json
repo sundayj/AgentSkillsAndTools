@@ -1,0 +1,24 @@
+{
+  "id": "objective-package-discovery-pro",
+  "name": "Objective Package Discovery Pro",
+  "kind": "tool",
+  "access": "premium",
+  "status": "planning",
+  "summary": "Private premium policy packs, presets, and reporting workflows layered on top of the public package-discovery core.",
+  "description": "The planned premium extension for teams that want organization-specific package governance, private registry support, and reusable review workflows.",
+  "tags": [
+    "premium",
+    "dependency-governance",
+    "policy-packs",
+    "private-registry"
+  ],
+  "price_label": "TBD",
+  "paths": {
+    "workspace_repo": "PrivateProjects/ObjectivePackageDiscoveryPro",
+    "showcase": "showcase/premium/objective-package-discovery-pro"
+  },
+  "links": {
+    "docs_url": "https://github.com/sundayj/AgentSkillsAndTools/tree/main/showcase/premium/objective-package-discovery-pro"
+  }
+}
+

@@ -1,75 +1,84 @@
 # AgentSkillsAndTools
 
-Public catalog and delivery repo for AI-agent-focused skills, tools, and workflow assets.
+Public catalog repo for AI-agent-focused skills, tools, and workflow assets.
 
-This structure is designed for a mixed model:
+This repository is intentionally not the place where production source code lives.
+Instead, it acts as the public discovery layer for the wider workspace:
 
-- Free and open-source deliverables live directly in this repository.
-- Premium offerings get public showcase pages and metadata here.
-- Premium sales and fulfillment happen somewhere else, such as dedicated pages on `JLSunday.com` and private delivery repos, releases, or downloads.
+- Public product source lives in separate public repositories.
+- Premium product source lives in separate private repositories.
+- This repo holds the catalog, GitHub Pages site, screenshots, teaser docs, and listing metadata.
+- Premium detail pages can link to dedicated content published from `sundayj.github.io`.
 
-## Why This Structure
-
-This keeps the public repository clean and easy to browse while avoiding a common problem: mixing open-source code and paid source artifacts in the same public tree.
+## Role In The Workspace
 
 Use this repo for three things:
 
-1. Ship open-source skills and tools.
-2. Maintain a single public catalog for everything you offer.
-3. Publish a GitHub Pages site that showcases both free and premium items.
+1. Publish a GitHub Pages catalog.
+2. Track public listing metadata for every free and premium product.
+3. Host public-facing showcase assets that do not expose paid source code.
 
-## Recommended Layout
+The recommended workspace around this repo looks like this:
+
+```text
+AgentSkillsWorkspace/
+├── AgentSkillsHQ/                    # private planning repo
+├── AgentSkillsAndTools/              # this public catalog repo
+├── Sites/
+│   └── sundayj.github.io/            # public website repo
+├── PublicProjects/
+│   └── ObjectivePackageDiscovery/    # public source repo
+└── PrivateProjects/
+    └── ObjectivePackageDiscoveryPro/ # private source repo
+```
+
+## Repository Layout
 
 ```text
 .
 ├── catalog/
 │   └── items/                # One JSON manifest per listing
-├── docs/                     # GitHub Pages site
-├── products/
-│   └── free/
-│       ├── skills/           # Public skill source
-│       └── tools/            # Public tool source
+├── docs/                     # GitHub Pages site output
 ├── scripts/
 │   └── build_site.py         # Builds docs/ from catalog metadata
 ├── showcase/
-│   └── premium/              # Public teaser docs and assets only
+│   ├── free/                 # Public screenshots and teaser docs for free repos
+│   └── premium/              # Public teaser docs and assets for premium repos
 └── templates/                # Starter files for new listings/assets
 ```
 
 ## Content Rules
 
-- `products/free/...`
-  - Put actual open-source deliverables here.
-  - Each item should include its own `README.md` and, if needed, a product-specific `LICENSE`.
-- `showcase/premium/...`
-  - Put screenshots, teaser docs, changelogs, and public-facing packaging notes here.
-  - Do not put premium source or downloadable paid assets in this public repo.
 - `catalog/items/*.json`
-  - Treat this as the source of truth for the public catalog and site navigation.
-  - Free items should point at GitHub source.
-  - Premium items should point at `JLSunday.com` pages or another storefront/checkout flow.
+  - This is the source of truth for the catalog.
+  - Free items should point to their public GitHub repositories.
+  - Premium items should point to their public teaser content here and to `sundayj.github.io` when a sales or showcase page exists.
+- `showcase/free/...`
+  - Public screenshots, comparison tables, onboarding notes, and teaser docs for open-source projects.
+- `showcase/premium/...`
+  - Public screenshots, feature summaries, changelogs, and teaser docs for paid offerings.
+  - Do not place paid source code or downloadable premium bundles here.
 
 ## GitHub Pages
 
-This repo is set up for GitHub Pages using the `/docs` folder on `main`.
+This repo is set up for GitHub Pages using the `/docs` folder on the default branch.
 
 After pushing:
 
 1. Open repository settings.
 2. Go to `Pages`.
 3. Set source to `Deploy from a branch`.
-4. Select `main` and `/docs`.
+4. Select the default branch and `/docs`.
 
-## Local Site Build
+## Local Build
 
 ```bash
 python3 scripts/build_site.py
 ```
 
-## Next Steps
+## Current Listings
 
-- Add your first open-source item under `products/free/...`
-- Add a matching manifest under `catalog/items/...`
-- Add a premium teaser and `marketing_url` when you are ready to sell a paid offering
-- Re-run `python3 scripts/build_site.py`
-
+- `ObjectivePackageDiscovery`
+  - Public MCP server or skill for objective-based package discovery and package risk-aware recommendations.
+- `ObjectivePackageDiscoveryPro`
+  - Private extension repo for premium policy packs, org-specific presets, and reporting workflows.

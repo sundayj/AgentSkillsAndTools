@@ -19,3 +19,7 @@ Recommended delivery options for paid assets:
 - a Gumroad/Stripe/Ko-fi style download flow
 - a dedicated fulfillment repo cloned after purchase
 
+Recommended public landing pages:
+
+- detailed product pages in `sundayj.github.io`
+- public comparison pages in `AgentSkillsAndTools`

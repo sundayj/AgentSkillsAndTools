@@ -39,6 +39,5 @@ Add one JSON file per listing.
 - `kind` should be `skill` or `tool`.
 - `access` should be `free` or `premium`.
 - `source_url` is usually for open-source items.
-- `marketing_url` is usually for premium items and should point to `JLSunday.com` or another storefront page.
+- `marketing_url` is usually for premium items and should point to `sundayj.github.io` or another storefront page.
 - `price_label` is optional, useful for premium cards such as `$9`, `Pay what you want`, or `Donation`.
-
