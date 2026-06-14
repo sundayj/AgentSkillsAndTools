@@ -1,0 +1,20 @@
+{
+  "id": "xquik",
+  "name": "Xquik",
+  "kind": "tool",
+  "access": "free",
+  "status": "active",
+  "summary": "X/Twitter data workflows for AI agents through REST, webhooks, and MCP.",
+  "description": "A public X/Twitter data and automation toolkit for search, user lookup, timeline review, monitoring, webhook delivery, and MCP-based agent workflows.",
+  "tags": [
+    "x",
+    "twitter",
+    "mcp",
+    "webhooks",
+    "social-data"
+  ],
+  "links": {
+    "source_url": "https://github.com/Xquik-dev/x-twitter-scraper",
+    "docs_url": "https://docs.xquik.com"
+  }
+}
