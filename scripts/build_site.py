@@ -122,7 +122,7 @@ def page_shell(title: str, body: str, current: str) -> str:
       </nav>
     </header>
     <main>
-      {body}
+{body}
     </main>
     <footer class="site-footer">
       <p>Open-source items link to their own repositories. Premium item pages should link out to sundayj.github.io or another storefront.</p>
@@ -197,7 +197,7 @@ def render_cards(items: list[dict]) -> str:
     cards = []
     for item in items:
         tag_html = "".join(f'<li>{escape(tag)}</li>' for tag in item.get("tags", []))
-        price = f'<span class="price-pill">{escape(item["price_label"])}</span>' if item.get("price_label") else ""
+        price = f'\n    <span class="price-pill">{escape(item["price_label"])}</span>' if item.get("price_label") else ""
         status = f'<span class="kind-pill">{escape(item.get("status", "active"))}</span>'
         cards.append(
             f"""
@@ -206,8 +206,7 @@ def render_cards(items: list[dict]) -> str:
     <div class="card-pill-group">
       <span class="kind-pill">{escape(item['kind'])}</span>
       {status}
-    </div>
-    {price}
+    </div>{price}
   </div>
   <h3>{escape(item['name'])}</h3>
   <p>{escape(item['summary'])}</p>
@@ -235,6 +234,8 @@ def render_item_page(item: dict) -> str:
         )
     tags = "".join(f'<li>{escape(tag)}</li>' for tag in item.get("tags", []))
     description = escape(item.get("description", item["summary"]))
+    path_html = "".join(f"\n      {line}" for line in path_lines)
+    extra_link_html = "".join(f"\n      {line}" for line in extra_links)
     return f"""
 <section class="detail-hero">
   <p class="eyebrow">{escape(item['access'])} {escape(item['kind'])}</p>
@@ -253,9 +254,7 @@ def render_item_page(item: dict) -> str:
     <ul class="meta-list">
       <li><span class="meta-label">id</span><code>{escape(item['id'])}</code></li>
       <li><span class="meta-label">status</span><code>{escape(item.get('status', 'active'))}</code></li>
-      <li><span class="meta-label">manifest</span><code>{escape(item['_manifest'])}</code></li>
-      {''.join(path_lines)}
-      {''.join(extra_links)}
+      <li><span class="meta-label">manifest</span><code>{escape(item['_manifest'])}</code></li>{path_html}{extra_link_html}
     </ul>
   </article>
 </section>
